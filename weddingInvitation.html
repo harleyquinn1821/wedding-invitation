@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save the Date - Wedding Invitation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cormorant Garamond", serif;
+        background: linear-gradient(
+          135deg,
+          #faf7f2 0%,
+          #f3ede4 50%,
+          #ede5db 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+      }
+
+      .invitation-card {
+        background: linear-gradient(135deg, #ffffff 0%, #fef9f3 100%);
+        border-radius: 20px;
+        padding: 60px 40px;
+        box-shadow:
+          0 20px 60px rgba(184, 134, 11, 0.15),
+          0 0 40px rgba(255, 182, 193, 0.1);
+        position: relative;
+        overflow: hidden;
+        animation: slideInUp 0.8s ease-out;
+        margin-bottom: 40px;
+      }
+
+      /* Decorative elements */
+      .decoration-top,
+      .decoration-bottom {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(184, 134, 11, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .decoration-top {
+        top: -100px;
+        right: -100px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .decoration-bottom {
+        bottom: -100px;
+        left: -100px;
+        animation: float 8s ease-in-out infinite;
+        animation-delay: 1s;
+      }
+
+      /* Flower animations */
+      .flowers-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .flower {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .flower-bloom {
+        display: inline-block;
+      }
+
+      /* Petal falling */
+      .petal {
+        position: fixed;
+        pointer-events: none;
+        font-size: 20px;
+      }
+
+      @keyframes fallAndRotate {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes bloomOpen {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes petalFloat {
+        0%,
+        100% {
+          transform: translateX(0) translateY(0) rotate(0deg);
+        }
+        25% {
+          transform: translateX(20px) translateY(-20px) rotate(90deg);
+        }
+        50% {
+          transform: translateX(0) translateY(-40px) rotate(180deg);
+        }
+        75% {
+          transform: translateX(-20px) translateY(-20px) rotate(270deg);
+        }
+      }
+
+      .flower-top-left {
+        animation: bloomOpen 1.5s ease-out 0.3s both;
+      }
+
+      .flower-top-right {
+        animation: bloomOpen 1.5s ease-out 0.5s both;
+      }
+
+      .flower-bottom-left {
+        animation: bloomOpen 1.5s ease-out 0.4s both;
+      }
+
+      .flower-bottom-right {
+        animation: bloomOpen 1.5s ease-out 0.6s both;
+      }
+
+      .border-decoration {
+        position: absolute;
+        top: 40px;
+        left: 40px;
+        right: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        animation: fadeIn 1.2s ease-out 0.3s both;
+      }
+
+      .border-decoration-bottom {
+        position: absolute;
+        bottom: 40px;
+        left: 40px;
+        right: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        animation: fadeIn 1.2s ease-out 0.5s both;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+
+      .save-the-date {
+        font-size: 18px;
+        font-weight: 300;
+        letter-spacing: 3px;
+        color: #c97d5a;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        animation: fadeInDown 0.8s ease-out 0.2s both;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 54px;
+        color: #2c1810;
+        margin-bottom: 10px;
+        line-height: 1.1;
+        animation: fadeInDown 0.8s ease-out 0.4s both;
+      }
+
+      .couple-names {
+        font-size: 22px;
+        color: #5a4a3a;
+        margin-bottom: 30px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        animation: fadeInDown 0.8s ease-out 0.5s both;
+      }
+
+      .couple-names .ampersand {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        margin: 0 8px;
+        color: #d4af37;
+      }
+
+      .divider {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        margin: 30px auto;
+        animation: fadeIn 1s ease-out 0.6s both;
+      }
+
+      .countdown-section {
+        margin: 40px 0;
+        animation: fadeIn 0.8s ease-out 0.7s both;
+      }
+
+      .countdown-label {
+        font-size: 16px;
+        color: #8b7355;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        font-weight: 400;
+      }
+
+      .countdown-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .countdown-item {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 55, 0.1) 0%,
+          rgba(199, 125, 90, 0.05) 100%
+        );
+        border: 1.5px solid rgba(212, 175, 55, 0.3);
+        border-radius: 12px;
+        padding: 20px 10px;
+        backdrop-filter: blur(10px);
+        animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .countdown-item:nth-child(1) {
+        animation-delay: 0.8s;
+      }
+
+      .countdown-item:nth-child(2) {
+        animation-delay: 0.9s;
+      }
+
+      .countdown-item:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      .countdown-item:nth-child(4) {
+        animation-delay: 1.1s;
+      }
+
+      .countdown-value {
+        font-family: "Playfair Display", serif;
+        font-size: 32px;
+        color: #d4af37;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .countdown-label-small {
+        font-size: 12px;
+        color: #8b7355;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 300;
+      }
+
+      .invitation-text {
+        font-size: 18px;
+        color: #5a4a3a;
+        line-height: 1.8;
+        margin: 30px 0;
+        font-weight: 300;
+        animation: fadeIn 0.8s ease-out 1s both;
+      }
+
+      .date-location {
+        font-size: 20px;
+        color: #2c1810;
+        margin: 30px 0;
+        font-weight: 400;
+        animation: fadeIn 0.8s ease-out 1.1s both;
+      }
+
+      .date-location .label {
+        font-size: 14px;
+        color: #c97d5a;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-top: 15px;
+        margin-bottom: 5px;
+      }
+
+      .details {
+        font-size: 16px;
+        color: #5a4a3a;
+        font-style: italic;
+        margin-top: 30px;
+        animation: fadeIn 0.8s ease-out 1.2s both;
+      }
+
+      /* Guest Book Section */
+      .guestbook-section {
+        background: linear-gradient(135deg, #ffffff 0%, #fef9f3 100%);
+        border-radius: 20px;
+        padding: 60px 40px;
+        box-shadow: 0 20px 60px rgba(184, 134, 11, 0.15);
+        animation: slideInUp 1s ease-out 0.8s both;
+      }
+
+      .guestbook-section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        color: #2c1810;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .guestbook-form {
+        margin-bottom: 40px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 14px;
+        color: #8b7355;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 400;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1.5px solid rgba(212, 175, 55, 0.3);
+        border-radius: 8px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 16px;
+        color: #2c1810;
+        background: rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #d4af37;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(135deg, #d4af37 0%, #c9a854 100%);
+        color: #2c1810;
+        padding: 14px 40px;
+        border: none;
+        border-radius: 50px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        font-weight: 600;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+      }
+
+      .guestbook-messages {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .message-card {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 55, 0.1) 0%,
+          rgba(199, 125, 90, 0.05) 100%
+        );
+        border: 1.5px solid rgba(212, 175, 55, 0.3);
+        border-radius: 12px;
+        padding: 20px;
+        animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .message-name {
+        font-weight: 600;
+        color: #d4af37;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .message-text {
+        color: #5a4a3a;
+        font-size: 14px;
+        line-height: 1.6;
+        font-style: italic;
+      }
+
+      /* CTA Button */
+      .cta-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 14px 40px;
+        background: linear-gradient(135deg, #d4af37 0%, #c9a854 100%);
+        color: #2c1810;
+        border: none;
+        border-radius: 50px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        font-weight: 600;
+        animation: fadeIn 0.8s ease-out 1.3s both;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+      }
+
+      /* Animations */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(20px);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .invitation-card,
+        .guestbook-section {
+          padding: 40px 25px;
+        }
+
+        h1 {
+          font-size: 36px;
+        }
+
+        .couple-names {
+          font-size: 18px;
+        }
+
+        .countdown-container {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+
+        .countdown-value {
+          font-size: 28px;
+        }
+
+        .invitation-text {
+          font-size: 16px;
+        }
+
+        .date-location {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Main Invitation Card -->
+      <div class="invitation-card">
+        <div class="flowers-container" id="flowersContainer"></div>
+        <div class="decoration-top"></div>
+        <div class="decoration-bottom"></div>
+        <div class="border-decoration"></div>
+
+        <div class="content">
+          <div class="save-the-date">Save the Date</div>
+          <h1>We're Getting Married!</h1>
+
+          <div class="couple-names">
+            Abhinandan <span class="ampersand">&</span> Ruyella
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="countdown-section">
+            <div class="countdown-label">Time Until Our Big Day</div>
+            <div class="countdown-container">
+              <div class="countdown-item">
+                <div class="countdown-value" id="days">365</div>
+                <div class="countdown-label-small">Days</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="hours">0</div>
+                <div class="countdown-label-small">Hours</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="minutes">0</div>
+                <div class="countdown-label-small">Minutes</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="seconds">0</div>
+                <div class="countdown-label-small">Seconds</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="invitation-text">
+            Join us as we celebrate the union of two hearts
+          </div>
+
+          <div class="date-location">
+            <div class="label">Date</div>
+            <div>Saturday,I dont know the Date, 2026</div>
+            <div class="label" style="margin-top: 20px">Location</div>
+            <div>The Grand Ballroom, Somewhere In Karkala</div>
+          </div>
+
+          <div class="details">Formal Invitation to Follow</div>
+
+          <button class="cta-button">RSVP Coming Soon</button>
+        </div>
+
+        <div class="border-decoration-bottom"></div>
+      </div>
+
+      <!-- Guest Book Section -->
+      <div class="guestbook-section">
+        <h2>Leave Your Wishes</h2>
+        <div class="guestbook-form">
+          <div class="form-group">
+            <label for="guestName">Your Name</label>
+            <input type="text" id="guestName" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label for="guestMessage">Your Message</label>
+            <textarea
+              id="guestMessage"
+              placeholder="Share your heartfelt wishes for the happy couple..."
+            ></textarea>
+          </div>
+          <button class="submit-btn" onclick="addMessage()">
+            Add to Guest Book
+          </button>
+        </div>
+
+        <div class="guestbook-messages" id="messagesContainer"></div>
+      </div>
+    </div>
+
+    <script>
+      // Create blooming flower SVG
+      function createFlower(cx, cy, size = 60) {
+        const svg = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg",
+        );
+        svg.setAttribute("viewBox", "0 0 120 120");
+        svg.setAttribute("width", size);
+        svg.setAttribute("height", size);
+        svg.setAttribute("class", "flower-bloom");
+
+        const colors = ["#FF69B4", "#FFB6C1", "#FF1493", "#FF69B4", "#FFB6C1"];
+
+        for (let i = 0; i < 5; i++) {
+          const petal = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "ellipse",
+          );
+          petal.setAttribute("cx", "60");
+          petal.setAttribute("cy", "30");
+          petal.setAttribute("rx", "18");
+          petal.setAttribute("ry", "35");
+          petal.setAttribute("fill", colors[i]);
+          petal.setAttribute("opacity", "0.9");
+          petal.setAttribute("transform", `rotate(${i * 72} 60 60)`);
+          petal.setAttribute(
+            "style",
+            `animation: petalFloat 4s ease-in-out infinite; animation-delay: ${i * 0.1}s;`,
+          );
+          svg.appendChild(petal);
+        }
+
+        const center = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle",
+        );
+        center.setAttribute("cx", "60");
+        center.setAttribute("cy", "60");
+        center.setAttribute("r", "15");
+        center.setAttribute("fill", "#FFD700");
+        svg.appendChild(center);
+
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        flower.style.left = cx + "px";
+        flower.style.top = cy + "px";
+        flower.appendChild(svg);
+
+        return flower;
+      }
+
+      // Create falling petals
+      function createFallingPetal() {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.textContent = "🌸";
+
+        const startX = Math.random() * window.innerWidth;
+        const duration = 8 + Math.random() * 4;
+
+        petal.style.left = startX + "px";
+        petal.style.top = "-50px";
+        petal.style.animation = `fallAndRotate ${duration}s linear`;
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+          petal.remove();
+        }, duration * 1000);
+      }
+
+      // Initialize flowers on card
+      function initializeFlowers() {
+        const container = document.getElementById("flowersContainer");
+
+        const flower1 = createFlower(20, 20, 70);
+        flower1.classList.add("flower-top-left");
+        container.appendChild(flower1);
+
+        const flower2 = createFlower(-50, 30, 65);
+        flower2.style.right = "20px";
+        flower2.style.left = "auto";
+        flower2.classList.add("flower-top-right");
+        container.appendChild(flower2);
+
+        const flower3 = createFlower(25, -60, 60);
+        flower3.style.bottom = "20px";
+        flower3.style.top = "auto";
+        flower3.classList.add("flower-bottom-left");
+        container.appendChild(flower3);
+
+        const flower4 = createFlower(-45, -50, 68);
+        flower4.style.right = "25px";
+        flower4.style.left = "auto";
+        flower4.style.bottom = "25px";
+        flower4.style.top = "auto";
+        flower4.classList.add("flower-bottom-right");
+        container.appendChild(flower4);
+      }
+
+      function updateCountdown() {
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 365);
+
+        setInterval(() => {
+          const now = new Date().getTime();
+          const timeRemaining = targetDate - now;
+
+          const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutes = Math.floor(
+            (timeRemaining % (1000 * 60 * 60)) / (1000 * 60),
+          );
+          const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+          document.getElementById("days").textContent = String(days).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("hours").textContent = String(hours).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("minutes").textContent = String(
+            minutes,
+          ).padStart(2, "0");
+          document.getElementById("seconds").textContent = String(
+            seconds,
+          ).padStart(2, "0");
+
+          if (timeRemaining < 0) {
+            clearInterval(this);
+            document.getElementById("days").textContent = "00";
+            document.getElementById("hours").textContent = "00";
+            document.getElementById("minutes").textContent = "00";
+            document.getElementById("seconds").textContent = "00";
+          }
+        }, 1000);
+      }
+
+      // Guest book functionality
+      function addMessage() {
+        const name = document.getElementById("guestName").value.trim();
+        const message = document.getElementById("guestMessage").value.trim();
+
+        if (!name || !message) {
+          alert("Please fill in both fields!");
+          return;
+        }
+
+        const messagesContainer = document.getElementById("messagesContainer");
+        const messageCard = document.createElement("div");
+        messageCard.className = "message-card";
+        messageCard.innerHTML = `
+                <div class="message-name">${escapeHtml(name)}</div>
+                <div class="message-text">"${escapeHtml(message)}"</div>
+            `;
+
+        messagesContainer.insertBefore(
+          messageCard,
+          messagesContainer.firstChild,
+        );
+
+        // Clear form
+        document.getElementById("guestName").value = "";
+        document.getElementById("guestMessage").value = "";
+      }
+
+      function escapeHtml(text) {
+        const map = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        };
+        return text.replace(/[&<>"']/g, (m) => map[m]);
+      }
+
+      // Start everything when page loads
+      window.addEventListener("load", () => {
+        initializeFlowers();
+        updateCountdown();
+
+        // Start falling petals
+        setInterval(() => {
+          createFallingPetal();
+        }, 500);
+      });
+
+      // Allow Enter key to submit message
+      document
+        .getElementById("guestMessage")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter" && e.ctrlKey) {
+            addMessage();
+          }
+        });
+    </script>
+  </body>
+</html>
